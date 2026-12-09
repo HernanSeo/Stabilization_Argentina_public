@@ -25,10 +25,9 @@ This repository was build with the assistance of Claude (Anthropic).
 8. [Summary tables](#summary-tables)
 9. [The database](#the-database)
 10. [Data sources](#data-sources)
-11. [Validation](#validation)
-12. [About this repository](#about-this-repository)
-13. [Known gaps](#known-gaps-and-next-steps)
-14. [License](#license)
+11. [About this repository](#about-this-repository)
+12. [Known gaps](#known-gaps-and-next-steps)
+13. [License](#license)
 
 ## Description of the repository
 
@@ -215,12 +214,6 @@ Every row cites its sources. Section 3 of [METHODOLOGY.md](METHODOLOGY.md) expla
 | Annual | Narrative fiscal-consolidation actions, 17 OECD countries 1978-2009 | Devries et al. (2011), Table A1 (`fc_devries_*`) |
 
 Links and full citations are in [REFERENCES.md](REFERENCES.md).
-
-## Validation
-
-1. **Palazzo et al. (2025) classification.** Their rules, applied with this database's monthly CPI, reproduce their failure, temporary and lasting classification for **38 of 39** classifiable Latin American programs.
-   - The exception is Argentina 2016, where the CPI series differ during INDEC's 2016 statistical blackout.
-   - An annual approximation (`outcome_rule_annual`) matches 40 of 46.
 
 ## About this repository
 
