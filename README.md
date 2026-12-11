@@ -145,13 +145,13 @@ For those that remember the Argentinean episode, the period 2003-2023 was a peri
 
 This section adds an important point. What do we find if we look at cases of similar fiscal consolidations defined as countries that implemented similar government spending adjustment? First, there are not many cases and that is information on its own.
 
-Argentina cut real general-government spending by **21.8%**. This figure compares it with the 16 programs whose largest real spending cut was between 15% and 25%. Only one, Mexico 1983 (21.3%), falls in the narrower 20–22% band, so it is drawn darker. The spending cut is measured as the largest fall in total general-government spending deflated by consumer prices, from the year before the program to any of years 1–3.
+Argentina cut real general-government spending by **21.8%**. This figure compares it with the 15 programs whose largest real spending cut was between 15% and 25%. Only one, Mexico 1983 (21.3%), falls in the narrower 20–22% band, so it is drawn darker. The spending cut is measured as the largest fall in total general-government spending deflated by consumer prices, from the year before the program to any of years 1–3.
 
-| | Median of the 16 programs | Argentina 2024 |
+| | Median of the 15 programs | Argentina 2024 |
 |---|---|---|
-| Real GDP, year 3 | +0.8% | +5.1% (2026 is an IMF estimate; +3.0% in year 2) |
-| Real wages, year 3 | −8.4% (10 programs) | −1.6% in year 2 (2026 not yet published) |
-| Unemployment, year 3 | +0.4 pp (11 programs) | +1.5 pp |
+| Real GDP, year 3 | +1.0% | +5.1% (2026 is an IMF estimate; +3.0% in year 2) |
+| Real wages, year 3 | −7.7% (9 programs) | −1.6% in year 2 (2026 not yet published) |
+| Unemployment, year 3 | +0.6 pp (10 programs) | +1.5 pp |
 
 Among programs that cut spending by a similar amount, Argentina's output has done clearly better than the median and real wages have fallen much less. Unemployment has risen about one point more than the median, but most of these programs lack unemployment data.
 
@@ -161,7 +161,7 @@ Among programs that cut spending by a similar amount, Argentina's output has don
 
 Two caveats:
 - In high-inflation cases, part of a CPI-deflated "cut" is inflation eroding budgets that were fixed in money terms. Argentina 1959 is an example: its spending fell 18% at the lowest point but was 41% above the starting level by year 3.
-- Argentina 2001 and 2002 are separate programs whose windows overlap.
+- Argentina 2001 (Zero Deficit law) is left out of this comparison. Its window (base 2000) and Argentina 2002's (base 2001) both pick up the same 2002 fall in real spending (−23.6%, mostly the post-devaluation inflation shock), so the cut is counted once, under Argentina 2002, the program in force in 2002. Argentina 2001 stays in every other figure and table.
 
 
 In this context, Argentina seems to be very succesful. Large fiscal consolidations tend to have a stronger impact on unemployment, output growth and real wages. the correction after the start of the program, in this context, was relatively mild.
@@ -265,8 +265,8 @@ The annual data add the programs that have no quarterly sector data: most of Lat
 ![Real value added in tradable and nontradable sectors, annual](output/sectors/fig_a_va_tn_all.png)
 
 **Output.**
-- In the median program, tradable value added is 0.9% below the base by year 2 and nontradable value added 0.9% above it. Over three years, the ratio of tradables to nontradables falls 1.6%. In the three years before the program it fell 1.2%, so the change is close to the earlier trend.
-- The shift away from tradables is larger in **inflation stabilizations** (ratio −2.7% by year 3) and under **flexible exchange rates** (−3.8%), about 3 points beyond the earlier trend.
+- In the median program, tradable value added is 0.9% below the base by year 2 and nontradable value added 0.9% above it. Over three years, the ratio of tradables to nontradables falls 1.9%. In the three years before the program it fell 1.4%, so the change is close to the earlier trend.
+- The shift away from tradables is larger in **inflation stabilizations** (ratio −2.7% by year 3, against −0.8% before) and under **flexible exchange rates** (−4.5%, against −1.2% before), about 2 and 3 points beyond the earlier trend.
   - Under floats, by year 2, tradable value added falls 3.2%, mining and utilities 3.8% and construction 8.1%.
 - **Construction** falls most in every group: the median for all programs is −6.4% by year 2. Manufacturing falls 2.6%.
 - **Argentina** (2023 → 2025): tradables +5.9% and nontradables +0.5%.
@@ -278,7 +278,7 @@ The annual data add the programs that have no quarterly sector data: most of Lat
 
 **Jobs.**
 - Nontradable jobs grow (median +4.0% by year 2) and tradable jobs fall (−1.2%).
-- The same shift happens before the programs. The ratio of tradable to nontradable jobs fell 8.4% in the three years before the base year, against 7.5% in the three years after. This is structural change, the long-run move of employment into services, not an effect of the programs.
+- The same shift happens before the programs. The ratio of tradable to nontradable jobs fell 8.5% in the three years before the base year, against 7.2% in the three years after. This is structural change, the long-run move of employment into services, not an effect of the programs.
 - Argentina: tradable jobs −1.3% and nontradable jobs +1.9% by 2025.
 
 ![Sectors two years after the start of the program](output/sectors/table_sectors_annual.png)
