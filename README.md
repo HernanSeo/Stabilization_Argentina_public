@@ -95,7 +95,7 @@ Quarterly consumption data exist for only 53 programs, mostly OECD countries and
 Real wages are available only at annual frequency, I could not find a quarterly source that covers enough programs. In Argentina, real wage fell 6% in 2024, larger than the median but not among the largest ones, and recovered most of the loss in 2025. Specially in the context of stabilization programs or fiscal consolidations, in 2025 was a notch above the mean (recall that the fiscal adjustment in the case of Argentina was much larger than typical consolidation).
 
 Falls in real wages are common after stabilizations. The medians by year 3 are:
-- −3.7% after fiscal consolidations (50 programs);
+- −3.6% after fiscal consolidations (50 programs);
 - −1.8% after inflation stabilizations (27 programs), and −6% after hyperinflations (only 5 programs);
 - −3.2% under flexible exchange rates;
 - roughly flat (+0.8%) under fixed exchange rates.
@@ -128,7 +128,7 @@ Inflation is shown **relative to each program's own starting level**: year-on-ye
 
 In most programs inflation rises briefly right after launch (the median peaks at about 114) and is below its starting level within a year. Argentina's inflation **more than doubled** relative to its start: from 126% in the base quarter to 279% in 2024Q2, a ratio of about 221. It then fell faster and further than in the typical program, to about a quarter of its starting level (about 34% a year) from the second year on, against about 40% of the starting level for the median program. Argentina's spike is larger than in any group median. Its later fall, to about a quarter of the starting level, is larger than the median fiscal consolidation's (about 40%) and about the same as the median inflation stabilization's (about 25%).
 
-For those that remember the Argentinean episode, the period 2003-2023 was a period of price controls in many areas of the economy, so the inflationary process evolved in the context of strong distortions of relative prices. In this context, the stabilization program started with a relaxation of controls, correction of relative price distortions, that implied a jump in inflation related to relative price accommodation. After 6 quarters, inflation correction improved compared to the median episode. The dissinflation was very succesful in this sense.
+For those that remember the Argentinean episode, the period 2003-2023 was a period of price controls in many areas of the economy, so the inflationary process evolved in the context of strong distortions of relative prices. In this context, the stabilization program started with a relaxation of controls, correction of relative price distortions, that implied a jump in inflation related to relative price accommodation. After 6 quarters, inflation correction improved compared to the median episode. The disinflation was very successful in this sense.
 
 ![Inflation relative to the starting level, all programs](output/groups/fig_q_infl_relative_all.png)
 
@@ -157,14 +157,14 @@ Among programs that cut spending by a similar amount, Argentina's output has don
 
 - **Argentina 2002**, the exit from convertibility, cut real spending by a similar 23.6%. Real wages fell 14.9% in 2002, and in 2004 they were still 9.1% below their 2001 level (Astorga 2017), even though GDP was by then 5.7% above it. In 2024 real wages fell 6.1% in the first year and were 1.6% below the starting level by the second.
 
-- Something interesting when you compare Argentina 2023 and Argetina 2002: when the crisis forces you to make the adjustment, the outcome can be a lot more painful.
+- Something interesting when you compare Argentina 2023 and Argentina 2002: when the crisis forces you to make the adjustment, the outcome can be a lot more painful.
 
 Two caveats:
 - In high-inflation cases, part of a CPI-deflated "cut" is inflation eroding budgets that were fixed in money terms. Argentina 1959 is an example: its spending fell 18% at the lowest point but was 41% above the starting level by year 3.
 - Argentina 2001 (Zero Deficit law) is left out of this comparison. Its window (base 2000) and Argentina 2002's (base 2001) both pick up the same 2002 fall in real spending (−23.6%, mostly the post-devaluation inflation shock), so the cut is counted once, under Argentina 2002, the program in force in 2002. Argentina 2001 stays in every other figure and table.
 
 
-In this context, Argentina seems to be very succesful. Large fiscal consolidations tend to have a stronger impact on unemployment, output growth and real wages. the correction after the start of the program, in this context, was relatively mild.
+In this context, Argentina seems to be very successful. Large fiscal consolidations tend to have a stronger impact on unemployment, output growth and real wages. the correction after the start of the program, in this context, was relatively mild.
 
 ![Programs with a real public-spending cut similar to Argentina's](output/fig_spending_peers.png)
 
