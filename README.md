@@ -29,7 +29,8 @@ This repository was build with the assistance of Claude (Anthropic).
 12. [Data sources](#data-sources)
 13. [About this repository](#about-this-repository)
 14. [Known gaps](#known-gaps-and-next-steps)
-15. [License](#license)
+15. [Robustness](#robustness-programs-with-a-high-confidence-start-date)
+16. [License](#license)
 
 ## Description of the repository
 
@@ -434,6 +435,43 @@ This repository contains the text (this README, [METHODOLOGY.md](METHODOLOGY.md)
 - Programs before 1940 have only annual data and no IRR regime code.
 - Not yet merged: the Adler et al. (2024) update to the Devries dataset (no data file published) and the Alesina-Favero-Giavazzi fiscal-plans file.
 - Candidates to add: more African episodes (Mozambique, Sierra Leone, Angola 1999), Iran, Turkmenistan 1996, Ukraine 1996, Russia 1998-99, Paraguay, Colombia, Chile 1985.
+
+## Robustness: programs with a high-confidence start date
+
+Do the results depend on the programs whose sources or start dates are less certain? To check, the medians in the summary tables are recomputed on two smaller samples:
+
+1. **Confirmed sources only.** This drops the one program that cites a source still to be confirmed: Yugoslavia 1990, whose second source is Gaspari (1990); its first source is confirmed. Nothing changes, except that the fixed-exchange-rate group's GDP at year 3 moves from +4.8% to +5.0%.
+2. **High-confidence start dates only.** This keeps 116 of the 173 programs. It drops the 51 programs whose start month is approximate (medium), the 5 marked low and Finland 1991, which is dated from quarterly data.
+
+Argentina's start date has high confidence, so Argentina is in every sample.
+
+| Median, all programs (number of programs) | Published | High-confidence dates only | Argentina 2024 |
+|---|---|---|---|
+| Real GDP, year 3 | +4.6% (166) | +4.5% (111) | +5.1% |
+| Private consumption, year 3 | +3.6% (148) | +4.2% (100) | +10.5% |
+| **Real wages, year 3** | **−1.1% (73)** | **−4.4% (46)** | −1.6% (year 2) |
+| **Real exchange rate, year 3** | **+3.1% (131)** | **0.0% (83)** | −8.0% |
+| Inflation, year 3 | 15.8% (167) | 20.5% (112) | 32.5% |
+| Real GDP, Q8 | +3.6% (100) | +3.7% (62) | +2.0% |
+| Private consumption, Q8 | +1.0% (53) | +1.1% (29) | +5.5% |
+| **Real exchange rate, Q4 / Q8 / Q12** | **+3.9 / +7.9 / +5.4% (104)** | **+0.1 / −0.2 / +0.8% (66)** | −7.1 / +1.2 / −11.7% (Q11) |
+
+**What holds.**
+- GDP and private consumption hardly change.
+- Argentina still has stronger consumption, higher inflation and a much larger spending cut than the median program.
+
+**What changes.**
+- **Real exchange rate.** The real depreciation of the typical program disappears: the median is about zero at every horizon. In the fixed-exchange-rate group it becomes a real appreciation (−6.1% at Q8, against +4.5% in the full sample). Argentina's real appreciation still stands out at Q4 and Q12, but at Q8 it is now slightly above the median.
+- **Real wages.** The median fall deepens from −1.1% to −4.4%. Argentina's −1.6% then looks better than the typical program, rather than about average.
+- **Consumption in fiscal consolidations.** In the quarterly data it turns slightly negative: −0.3% at Q8, against +0.9%.
+
+**Why.** The change comes mainly from *which* programs remain, not from errors in the dates. The 57 programs without a high-confidence date include:
+- 38 of the 96 fiscal consolidations, from many regions (Bolivia, Ireland, Portugal, Spain, Belgium, Zimbabwe and others), many of them dated to a budget whose exact month is uncertain;
+- 23 of the 98 inflation stabilizations, 11 of them in Latin America.
+
+Dropping them changes the mix of countries and regimes, and these programs tend to have real depreciations. A medium-confidence date is approximate to the month, not wrong. In the annual data, an error of a month matters only if it moves the start across the September cutoff that defines t0.
+
+**Not yet done.** A direct test of dating error would keep every program, move the medium- and low-confidence start dates one quarter earlier and one quarter later, and check whether the medians move.
 
 ## License
 
