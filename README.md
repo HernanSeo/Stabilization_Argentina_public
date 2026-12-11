@@ -6,10 +6,10 @@ Three years after starting, I want to answer the following question: How does Ar
 
 This repository collects data from **173 stabilization programs launched between 1797 and 2024**. These interventions include inflation and hyperinflation stabilizations, post-communist transitions, post-war currency reforms, advanced-economy disinflations and large fiscal consolidations. For every program, I collect data on real output growth, private consumption, real wages, the real exchange rate and inflation over the three years after launch. It also compares two kinds of program (fiscal consolidations and inflation stabilizations) and two exchange-rate regimes at launch (fixed and flexible).
 
-- **How it is built:** [METHODOLOGY.md](METHODOLOGY.md) explains the selection, dating and classification of programs. I include also the source for each series and a description of the calculations of the outcomes.
+- [METHODOLOGY.md](METHODOLOGY.md) describes how the exercise is done, explains the selection, dating and classification of programs. I include also the source for each series and a description of the calculations of the outcomes.
 - **Bibliography:** [REFERENCES.md](REFERENCES.md) lists all the papers and dataset used, including links.
 
-This repository was build with the assistance of Claude (Anthropic).
+This repository was built with the assistance of Claude (Anthropic).
 
 ![Argentina 2024 vs the historical record](output/comparison_table.png)
 
@@ -100,9 +100,9 @@ Falls in real wages are common after stabilizations. The medians by year 3 are:
 - −3.2% under flexible exchange rates;
 - roughly flat (+0.8%) under fixed exchange rates.
 
-Coverage is 73 programs, mostly OECD and Latin American.
+These figures cover 73 programs, most of them belong to OECD and Latin American countries.
 
-<sub>Argentina's real wage is ECLAC's average wage of **formal private-sector** employees; informal wages are not covered. Section 8 shows formal and informal jobs. The coverage of each wage source is in [METHODOLOGY.md §4.3](METHODOLOGY.md#43-real-wages).</sub>
+<sub>Argentina's real wage is ECLAC's average wage of **formal private-sector** employees; informal wages are not covered. In Section 8 we provide some evidence related to the behavior of formal and informal jobs. The coverage of each wage source is described in [METHODOLOGY.md §4.3](METHODOLOGY.md#43-real-wages).</sub>
 
 ![Real wages, all programs](output/groups/fig_a_wage_all.png)
 
@@ -110,7 +110,7 @@ Coverage is 73 programs, mostly OECD and Latin American.
 
 ## 4. Real exchange rate
 
-An ongoing discussion is by how much the stabilization program used an appreciated exchagne rate as nominal anchor. The real exchange rate is measured against the US dollar: the nominal rate × US CPI / domestic CPI. **A rise is a real depreciation.** It is plotted on a log scale, so a doubling and a halving are the same distance from 100.
+An ongoing discussion is by how much the stabilization program used an appreciated exchange rate as nominal anchor. The real exchange rate is measured against the US dollar: the nominal rate × US CPI / domestic CPI. **A rise is a real depreciation.** This section plots this variable on a log scale.
 
 Argentina's real exchange rate jumped with the December 2023 devaluation and then **appreciated**. It ended about 12% below the base after three years. In the median program the real exchange rate *depreciates* by about 5% after three years, and by about 9% after fiscal consolidations. After inflation stabilizations it typically *appreciates*: the median is −14% by quarter 12, close to Argentina's path.
 
