@@ -146,6 +146,14 @@ Real wage data are only annual. No source covers all countries, so four are comb
 3. **Astorga (2017)**: the average real wage, weighted by the economically active population, for Argentina, Brazil, Chile, Colombia, Mexico and Venezuela, 1900-2011. This source covers most Latin American programs before 2014.
 4. **IDB Latin Macro Watch**: a real wage index, CPI-deflated, from the 1990s.
 
+**Formal or informal?** The sources differ:
+- ECLAC's series covers **formal** wages only: its notes say "the indicator corresponds to the wages for the formal sector".
+- Argentina's ECLAC footnotes add "private sector" and "average salary index", deflated by the official CPI. So **Argentina's real-wage change refers to formal private-sector employees** and says nothing about informal wages.
+- The OECD series covers all employees in the national accounts, which in principle include undeclared work, but not the self-employed.
+- Astorga (2017) is built from occupational wage rates and does not separate formal from informal work.
+
+Of the 78 programs with any real-wage data, 43 use the OECD, 31 Astorga, 3 ECLAC and 1 the IDB.
+
 Growth is computed only between consecutive years of the same source. Within a three-year window the source may change from one year to the next, and `real_wage_src` lists every source used. Real wages are available for **73 programs** at year 3. Still missing: Bolivia, Nicaragua, Peru, Ecuador, Uruguay before 1990, Costa Rica, the Dominican Republic, Guatemala and Venezuela 2018. Argentina's 2026 wage is not published yet, so Argentina is shown at year 2.
 
 ### 4.4 Real exchange rate
@@ -178,6 +186,70 @@ The measure is bilateral against the dollar, not trade-weighted. For euro-area m
 
 - **Unemployment rate**, annual: WEO (national definitions), then WDI national, then WDI ILO-modelled, then the Global Macro Database. The tables show the change in percentage points from `t0 - 1` to `t0 + 2`.
 - **Real public spending**, annual: general-government total expenditure (WEO, then the Global Macro Database), deflated by the CPI. The table reports the largest fall relative to `t0 - 1` within years 1-3. It is a proxy: it covers all levels of government and includes interest.
+
+### 4.7 Value added and jobs by sector
+
+These series show which parts of the economy grow or shrink after a program. They are built by `scripts/make_sectors.py`, and the outputs are in `output/sectors/`.
+
+**Sectors.** Each source is mapped to six sectors defined by ISIC letters. The sectors are the same in every source, except for one detail noted below.
+
+| Sector | ISIC | Group |
+|---|---|---|
+| Agriculture, forestry and fishing | A-B (rev. 3) / A (rev. 4) | Tradable |
+| Mining and utilities (electricity, gas, water) | C, E (rev. 3) / B, D-E (rev. 4) | Tradable |
+| Manufacturing | D (rev. 3) / C (rev. 4) | Tradable |
+| Construction | F | Nontradable |
+| Trade, transport, hotels and restaurants, communication | G-I (rev. 3) / G-J (rev. 4) | Nontradable |
+| Other services: finance, real estate, business services, public administration, education, health, personal services | J-P (rev. 3) / K-U (rev. 4) | Nontradable |
+
+**Tradable and nontradable.** The split follows **Kehoe & Ruhl (2009)**. Following Stockman & Tesar (1995) and Betts & Kehoe (2001), they define agriculture, mining and manufacturing as the traded-goods sector and construction and services as the nontraded sector. Kehoe & Ruhl used it to study the sectoral reallocation after Mexico's 1994-95 crisis. Utilities (electricity, gas and water) are counted as tradable here. The UN and OECD data publish them only together with mining and manufacturing, so they cannot be separated. They are typically 1-3% of value added (median 2.2% in the ETD countries; 1.7% in Argentina).
+
+**Real value added.** Each sector's real value added is indexed to the base period (= 100). Tradables and nontradables are fixed-weight (Laspeyres) volume indices: each sector's index is weighted by its share of value added at current prices in the base period. Annual weights come from `t0 - 1`, and quarterly weights from the four quarters ending in the base quarter. This avoids adding up constant-price levels, which do not sum when the national accounts are chain-linked. Tradables are built from agriculture plus the reported mining-manufacturing-utilities total. Mining and utilities on their own are that total minus manufacturing, and are left out when the subtraction gives a non-positive number.
+
+**Jobs.** Persons employed (jobs, for Argentina) in each sector. Tradable and nontradable jobs are simple sums.
+
+**Sources.** All years of a program's window come from one source. Among the sources that cover the program, the one with the most years (or quarters) after the base is used. Ties go to the first source in the order below.
+
+| Series | Order of sources | Programs |
+|---|---|---|
+| Annual real value added | UN National Accounts Main Aggregates (constant 2020 and current prices, 1970-2024) → GGDC/UNU-WIDER Economic Transformation Database, linked series (constant 2015 and current prices; reaches back to the 1950s for its 51 countries) → INDEC | 149 (142 UN, 6 ETD, 1 INDEC) |
+| Annual jobs | ETD linked series (to 2018) → GGDC 10-Sector Database (to 2010-12; used for Western Europe, the United States and Venezuela) → OECD quarterly national accounts, annual average → Eurostat, annual average → INDEC | 86 |
+| Quarterly real value added | OECD quarterly national accounts by activity → Eurostat (`namq_10_a10`) → INDEC | 26 |
+| Quarterly jobs | OECD quarterly employment by activity → Eurostat (`namq_10_a10_e`) → INDEC | 24 |
+
+**Argentina.** The UN series ends in 2024, so Argentina's annual path comes entirely from INDEC: value added at 2004 prices (Cuadro 3) and at current prices (Cuadro 4) of `sh_VBP_VAB`, and jobs (puestos de trabajo) from the income-generation account (`serie_cgi`). Annual values are calendar-year totals (value added) or averages (jobs) of the quarterly data. Year 2 is 2025, and year 3 (2026) is not yet available. INDEC's quarterly series are not seasonally adjusted. The database adjusts them with **STL** (Cleveland et al. 1990), applied robustly to the logarithm of each series over its full sample (value added from 2004, jobs from 2016). The OECD and Eurostat series are used seasonally adjusted as published. Where a country has only unadjusted data, the same STL adjustment is applied.
+
+**Formal and informal jobs.** The job counts above include informal work in every source:
+- INDEC's jobs are the sum of registered wage employees, unregistered wage employees and non-wage jobs (own-account workers, employers and family workers).
+- The ETD and the 10-Sector Database count persons engaged.
+- The OECD and Eurostat use national-accounts employment.
+
+Argentina is the only program with a formal/informal split. `fig_arg_jobs_formality` shows its three types of job, all sectors and tradable and nontradable, quarterly and seasonally adjusted with STL.
+
+For comparison, the OECD and Eurostat publish employees and self-employed by activity (`SAL` and `SELF`; `SAL_DC` and `SELF_DC`). `fig_q_emp_status_all` and `table_jobs_status_quarterly` compare these with Argentina's wage employees and self-employed. These are national-accounts totals that do not separate formal from informal work, so the comparison is between wage employment and self-employment, not between formal and informal work. It covers 23 programs for employees and 21 for the self-employed, mostly European, including Argentina 2016 and 2018 from INDEC.
+
+**Informality rates from household surveys** (`scripts/make_informality.py`). Two sources measure informality directly, from labour-force and household surveys:
+- **ILOSTAT**, indicator `EMP_NIFL_SEX_RT_A`: informal employment as a percentage of total employment, following the ICLS definitions (17th and 21st conferences), total of both sexes. Only survey-based observations are used (source codes `BA`, `BB`, `BX`). The ILO's modelled estimates (`XA`) are excluded because they are imputed, partly from other countries.
+- **SEDLAC** (CEDLAS and World Bank), Latin America only. **Legal definition**: wage employees without the right to a pension, as a percentage of wage employees (sheet `informal_2`). **Productive definition**: wage employees in firms with fewer than 5 workers, non-professional self-employed and zero-income workers, as a percentage of all workers (sheet `informal_1`). The tables use the `Total` column (all ages). Argentina's EPH semester values are averaged to calendar years.
+
+The rules for both sources:
+- **Base year:** `t0 - 1`; if that year is missing, the latest of `t0 - 2` and `t0 - 3`.
+- **End year:** the latest of `t0 + 1` and `t0 + 2`. Annual surveys rarely reach year 3, and Argentina's last year is 2025 (`t0 + 1`).
+- **Same series:** base and end come from the same survey (an ILOSTAT source code, or a SEDLAC survey segment; SEDLAC starts a new segment whenever the survey changes). ILOSTAT observations flagged as a series break (`obs_status = B`) between the two years exclude the program.
+- **Pre-program change:** the change over the same number of years ending in the base year, under the same rules. If that starting year is missing, the year before is used and the change is rescaled to the same span.
+
+Coverage is 18 programs in ILOSTAT (Egypt 2024 is excluded for a series break), 16 in the SEDLAC legal series and 11 in the productive series. ILOSTAT's comparison programs are mostly European, and their informality levels (EU Labour Force Survey) are far below those of emerging economies, so only changes are compared. SEDLAC's programs are mostly Argentine and Brazilian ones before 2000. Several of them overlap and share survey years: for example, Argentina 1990 and 1991 both compare 1988 with 1992. Argentina 2024's pre-program change starts in 2021, when informal jobs had not yet recovered from the pandemic, so it overstates the underlying trend. The results are in `fig_informality_programs` and `data/processed/informality_changes.csv`.
+
+**Pre-program trend.** The annual figures also show the three years before the base year (`t0 - 4` to `t0 - 1`). Structural change moves employment from agriculture and industry into services in almost every country. A fall in tradable relative to nontradable jobs after a program is therefore informative only when compared with the same ratio before the program.
+
+**Figures and tables** (`output/sectors/`):
+
+- `fig_{a,q}_{va,emp}_tn_all`: tradables and nontradables, all programs, in two panels.
+- `fig_{a,q}_{va,emp}_rel_all` and `_rel_groups`: the ratio of tradables to nontradables (base = 100), for all programs and by group. Above 100, tradables grew faster than nontradables, or fell less.
+- `table_sectors_annual` (year 2 against `t0 - 1`, because Argentina's data end in 2025) and `table_sectors_quarterly` (Q8): group medians for the six sectors, tradables, nontradables and their ratio, for value added and jobs. A median is shown only when at least five programs have data.
+- `fig_arg_jobs_formality`, `fig_q_emp_status_all` and `table_jobs_status_quarterly`: jobs by type of employment (see above).
+- `fig_informality_programs`: change in the informality rate, in percentage points, after and before each program (ILOSTAT and SEDLAC; see above).
+- `data/processed/sector_paths_annual.csv` and `sector_paths_quarterly.csv`: every program's values, with the source used. Measures: `va` (real value added), `emp` (jobs), `sal` (wage employees), `self` (self-employed), and for Argentina `reg` and `unreg` (registered and unregistered wage employees).
 
 ## 5. How the tables and figures are calculated
 
@@ -248,6 +320,13 @@ The same series are also drawn as single clouds without the group split, in the 
 - **The fiscal rule uses actual balances outside the OECD.** These move with the cycle, commodity prices and inflation, so some programs enter the fiscal group because revenue rose rather than because policy tightened (section 3.1).
 - **Groups are descriptive, not causal.** The outcomes reflect everything else that happened at the same time: the global cycle, terms of trade, wars, the transition from planning. A difference between fixed and flexible regimes, or between fiscal consolidations and inflation stabilizations, is a difference in typical experience, not the effect of the choice.
 - **Composition differs across variables.** Real wages and quarterly private consumption cover far fewer programs than GDP and inflation, and they over-represent OECD and Latin American countries. A group median for real wages and one for GDP are not based on the same programs.
+- **Sector data.**
+  - Quarterly sector data cover only 26 programs, mostly in Europe and the OECD. The annual series cover far more.
+  - The ETD's employment series end in 2018, so programs after 2016 get annual jobs only from the OECD, Eurostat or INDEC.
+  - Informality rates from household surveys cover 18 programs (ILOSTAT) and 16 Latin American programs (SEDLAC). No group medians are computed, and the comparison is program by program.
+  - In the ETD, communication is part of business services ("other services"); in the UN and OECD data it is in "trade, transport, hotels and communication".
+  - Utilities are counted as tradables (section 4.7).
+  - Argentina's base year, 2023, had a severe drought, so part of the rise in its agricultural value added in 2024-25 is a recovery.
 - **The real exchange rate is bilateral against the dollar.** A trade-weighted measure would be better for countries whose trade is mainly with Europe.
 - **Pre-1940 programs** have annual data only, mostly from the Global Macro Database, and no IRR regime code.
 - **Dates** marked `medium` (51) or `low` (5) in `date_confidence` are less certain. A one-month error moves the base quarter when it crosses a quarter boundary, and moves year 1 when it crosses the September/October cutoff. Every source is now a specific document, except Gaspari (1990) for Yugoslavia 1990, whose exact title is still to be confirmed (`verified = N`).

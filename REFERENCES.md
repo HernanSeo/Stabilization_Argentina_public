@@ -33,6 +33,18 @@ Links were checked when the database was built (December 2026). Download URLs fo
 - **IMF, Quarterly National Economic Accounts (`IMF.STA,QNEA`)**: real GDP, government and private consumption. https://data.imf.org
 - **Monnet, E. & Puy, D. (2019). One ring to rule them all? New evidence on world cycles.** IMF Working Paper 19/202. Quarterly macro-financial dataset (2026 release). https://acamous.github.io/macro_financial_dataset/
 
+### Value added, jobs and informality by sector
+
+- **United Nations Statistics Division, National Accounts Main Aggregates Database.** Gross value added by ISIC activity (7 groups plus manufacturing), constant 2020 and current prices in national currency, all countries, 1970-2024. https://unstats.un.org/unsd/snaama/ (files: https://unstats.un.org/unsd/amaapi/api/file/5 and /1).
+- **Kruse, H., Mensah, E., Sen, K. & de Vries, G. J. (2022). A manufacturing renaissance? Industrialization trends in the developing world.** *IMF Economic Review*. https://doi.org/10.1057/s41308-022-00183-7 (the attribution the database's page requires). GGDC/UNU-WIDER Economic Transformation Database (ETD): value added and employment, 12 sectors, 51 countries, 1990-2018; the "ETD linked series" extends it back with the earlier GGDC sector databases. CC BY 4.0. https://www.rug.nl/ggdc/structuralchange/etd/
+- **Timmer, M. P., de Vries, G. J. & de Vries, K. (2015). Patterns of structural change in developing countries.** In J. Weiss & M. Tribe (eds.), *Routledge Handbook of Industry and Development*, 65-83. Routledge. GGDC 10-Sector Database (January 2015 release), value added and employment, 1950-2012; distributed in the ETD linked-series package.
+- **OECD Quarterly National Accounts by activity** (`OECD.SDD.NAD, DSD_NAMAIN1@DF_QNA`): gross value added in chain-linked volumes and current prices, and employment, employees and self-employed (persons, domestic concept), ten activity groups, seasonally adjusted. https://data-explorer.oecd.org
+- **Eurostat, `namq_10_a10` and `namq_10_a10_e`**: quarterly gross value added (chain-linked volumes and current prices) and employment, employees and self-employed by A10 activity, for EU, EFTA and candidate countries. https://ec.europa.eu/eurostat/web/national-accounts
+- **INDEC (Argentina), Cuentas nacionales.** Value added by industry at 2004 and current prices, quarterly (`sh_VBP_VAB_09_26.xls`, September 2026 release), and jobs (puestos de trabajo) by industry from the income-generation account (`serie_cgi_10_26.xls`, October 2026 release): total, registered wage employees, unregistered wage employees and non-wage jobs. https://www.indec.gob.ar/Nivel4/Tema/3/9/47 and https://www.indec.gob.ar/Nivel4/Tema/3/9/49
+- **ILOSTAT, International Labour Organization.** Indicator `EMP_NIFL_SEX_RT_A`, informal employment rate by sex (harmonized series, % of total employment), annual; survey-based observations only. Consulted December 2026. https://ilostat.ilo.org/data/ (bulk file: https://rplumber.ilo.org/data/indicator/?id=EMP_NIFL_SEX_RT_A&format=.csv). The download also includes `EMP_NIFL_SEX_ECO_RT_A` (by economic activity), not used yet.
+- **SEDLAC, Socio-Economic Database for Latin America and the Caribbean (CEDLAS and The World Bank).** Employment tables, November 2026 release (`2026_Act1_employment_LAC.xlsx`), sheets `informal_1` (productive definition) and `informal_2` (legal definition). Consulted December 2026. https://www.cedlas.econo.unlp.edu.ar/wp/en/estadisticas/sedlac/estadisticas/
+- **Cleveland, R. B., Cleveland, W. S., McRae, J. E. & Terpenning, I. (1990). STL: A seasonal-trend decomposition procedure based on loess.** *Journal of Official Statistics* 6(1), 3-73. Used to seasonally adjust INDEC's quarterly sector series.
+
 ### Fiscal policy
 
 - **OECD Economic Outlook No. 120 database** (`OECD.ECO.MAD, DSD_EO@DF_EO`, v1.6): general-government primary balance, cyclically-adjusted primary balance, underlying primary balance, spending, revenue, debt, and compensation per employee. https://data-explorer.oecd.org
@@ -66,6 +78,12 @@ Links were checked when the database was built (December 2026). Download URLs fo
 - [AlesinaArdagna2010] Alesina, A. & Ardagna, S. (2010). Large changes in fiscal policy: Taxes versus spending. *Tax Policy and the Economy* 24, 35-68. https://doi.org/10.1086/649828. Source of the 1.5%-of-GDP one-year improvement in the (cyclically-adjusted primary) balance that defines a large fiscal adjustment, used to define fiscal consolidations.
 - Devries et al. (2011), action-based record of legislated consolidation measures (Part A), the alternative criterion for fiscal consolidations.
 - Hanke & Krus (2013), above, list of hyperinflations; a program started during an episode or within 12 months after it ended counts as a hyperinflation stabilization.
+
+**Tradable and nontradable sectors** (METHODOLOGY.md, section 4.7):
+
+- Kehoe, T. J. & Ruhl, K. J. (2009). Sudden stops, sectoral reallocations, and the real exchange rate. *Journal of Development Economics* 89(2), 235-249. https://doi.org/10.1016/j.jdeveco.2009.01.003. Also Federal Reserve Bank of Minneapolis Staff Report 414 (2008), where the definition was checked: "agriculture, mining, and manufacturing as the traded goods sector and construction and services as the nontraded goods sector".
+- Stockman, A. C. & Tesar, L. L. (1995). Tastes and technology in a two-country model of the business cycle: Explaining international comovements. *American Economic Review* 85(1), 168-185. Earlier use of the same split, cited by Kehoe & Ruhl.
+- Betts, C. M. & Kehoe, T. J. (2001), cited by Kehoe & Ruhl (2009) for the same split; not consulted directly.
 
 ### Inflation stabilization: general
 
