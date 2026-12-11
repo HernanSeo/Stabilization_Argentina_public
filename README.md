@@ -168,6 +168,52 @@ In this context, Argentina seems to be very succesful. Large fiscal consolidatio
 
 ![Programs with a real public-spending cut similar to Argentina's](output/fig_spending_peers.png)
 
+### Spending-based and tax-based consolidations
+
+Does the composition of the adjustment matter? **Alesina, Favero & Giavazzi (2019)** classify the fiscal-consolidation plans of 16 OECD countries (1978–2014) by their larger component:
+- **spending-based**, if spending cuts are the larger part;
+- **tax-based**, if tax increases are.
+
+Their main finding is that spending-based plans cost much less output.
+
+The same split can be applied where narrative records of the measures exist: Alesina-Favero-Giavazzi and Devries et al. (2011) for the OECD, and **Adler, Allen, Ganelli & Leigh (2024)** for 14 Latin American and Caribbean economies from 1989. Among the fiscal consolidations in this database, 25 have such records, with measures of at least 1.5% of GDP over the first three years:
+- **18 spending-based**, among them **Argentina 2016 and 2018** (spending cuts of 3.9% and 2.4% of GDP);
+- **7 tax-based**, among them Jamaica 2013.
+
+Argentina 2024 is not covered by these datasets, but its adjustment was spending-based by any measure: general-government spending fell 6.3% of GDP in 2024, and revenue also fell, by 0.6% of GDP.
+
+**Spending-based vs tax-based (medians):**
+
+| | Spending-based (18) | Tax-based (7) |
+|---|---|---|
+| Real GDP, Q4 / Q8 | +0.9% / +2.3% | −1.9% / +0.7% |
+| Real GDP, year 3 | +3.7% | +2.1% |
+| Private consumption, Q8 | +1.6% | +0.2% (6) |
+| Private consumption, year 3 | +3.0% | −3.0% |
+| Unemployment, year 3 | +0.8 pp | +4.2 pp |
+
+The finding of Alesina, Favero and Giavazzi holds in this sample: spending-based consolidations come with more output and consumption growth and a much smaller rise in unemployment.
+
+**Argentina against the spending-based programs:**
+- **First year: a deeper fall.** Real GDP was 1.2% below the base at Q4, against a median of +0.9%. Consumption was 2.1% below, against +1.4%.
+- **Then a faster recovery in consumption.** Consumption was +5.5% at Q8, against +1.6%. GDP was +2.0% at Q8 (median +2.3%) and +5.1% by year 3 (median +3.7%; Argentina's 2026 is an IMF estimate).
+- **Unemployment** rose 1.5 points, against 0.8.
+- **Real exchange rate.** Most spending-based consolidations came with a real depreciation (median +13.1% by year 3). Argentina's came with a real appreciation (−8.0%).
+- **Size of the cut.** This is the largest difference. The narrative datasets measure cuts against the planned path of spending, so real spending usually kept growing more slowly rather than falling: the median largest fall in real spending is only 1.2%. Argentina's real spending fell 21.8%.
+  - So this group matches Argentina's composition but not its size. The programs in the previous subsection match its size, but most of them have no data on composition.
+
+![Spending-based and tax-based fiscal consolidations, quarterly](output/groups/fig_q_fiscal_composition.png)
+
+![Spending-based and tax-based consolidations: medians](output/groups/table_fiscal_composition.png)
+
+**Caveats.**
+- **Small and specific sample.** The groups are small (18 and 7), mostly in the OECD, and mostly from the 1980s and 1990s.
+- **A borderline case.** Belgium 1992 is an exact tie between spending and taxes and is counted as tax-based.
+- **No labels for the other programs.** Budget ratios cannot classify the other programs: a label based on spending and revenue as a share of GDP agrees with the narrative label in only 12 of 21 OECD cases, because spending as a share of GDP rises in recessions even when governments cut.
+- **Many Latin American "balance" consolidations have no recorded measures.** Adler et al. record no deficit-driven measures in the first three years for several programs that qualify as fiscal consolidations through the balance test: Brazil 1989, 1990, 1991 and 1999, Mexico 1995, Argentina 2001 and 2002, and the Dominican Republic 1990. Their balance improvements likely came from other sources, such as lower inflation raising real revenue, or windfalls.
+
+Details are in [METHODOLOGY.md §3.1](METHODOLOGY.md#31-fiscal-consolidations-96-programs).
+
 ## 7. Sectors: tradable and nontradable output and jobs
 
 Which parts of the economy gain or lose after a program? This section splits real value added and jobs into six sectors with the same definitions in every country:
@@ -409,6 +455,8 @@ Every row cites its sources. Section 3 of [METHODOLOGY.md](METHODOLOGY.md) expla
 | Annual | OECD fiscal stance (cyclically-adjusted primary balance, etc.) | OECD Economic Outlook No 120 (`oecd_*` columns) |
 | Quarterly | General-government balance, spending, revenue | OECD Quarterly Sector Accounts, mostly from 1999 (`q_gg_*`) |
 | Annual | Narrative fiscal-consolidation actions, 17 OECD countries 1978-2009 | Devries et al. (2011), Table A1 (`fc_devries_*`) |
+| Annual | Fiscal plans: measures by component and timing, spending-based / tax-based, 16 OECD countries 1978-2014 | Alesina, Favero & Giavazzi (2019), IGIER (`fc_afg_*`, `fc_composition`) |
+| Annual | Narrative fiscal-consolidation actions, 14 Latin American and Caribbean economies 1989-2020 | Adler, Allen, Ganelli & Leigh (2024), Table A2 (`fc_adler_*`) |
 | Annual | Real value added by sector | UN National Accounts Main Aggregates → GGDC/UNU-WIDER ETD; Argentina: INDEC |
 | Annual | Jobs by sector | GGDC/UNU-WIDER ETD → GGDC 10-Sector → OECD / Eurostat; Argentina: INDEC |
 | Quarterly | Real value added and jobs by sector | OECD QNA by activity → Eurostat; Argentina: INDEC (seasonally adjusted with STL) |
@@ -433,7 +481,7 @@ This repository contains the text (this README, [METHODOLOGY.md](METHODOLOGY.md)
 - Informality from household surveys covers only 18 programs (ILOSTAT) and 16 Latin American programs (SEDLAC). Several of the SEDLAC programs overlap and share survey years.
 - The real exchange rate is bilateral against the US dollar, not trade-weighted.
 - Programs before 1940 have only annual data and no IRR regime code.
-- Not yet merged: the Adler et al. (2024) update to the Devries dataset (no data file published) and the Alesina-Favero-Giavazzi fiscal-plans file.
+- The Adler et al. (2024) narrative measures for Latin America (transcribed from the paper's Table A2) are used for the spending/tax composition, but not yet in the fiscal-consolidation rule. Adding them would bring one program into the fiscal group (Ecuador 1992: 2.2% of GDP).
 - Candidates to add: more African episodes (Mozambique, Sierra Leone, Angola 1999), Iran, Turkmenistan 1996, Ukraine 1996, Russia 1998-99, Paraguay, Colombia, Chile 1985.
 
 ## Robustness: programs with a high-confidence start date

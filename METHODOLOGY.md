@@ -64,9 +64,37 @@ A program is a **fiscal consolidation** if, in its first three years (`t0` to `t
 
 78 programs qualify through the balance only, 15 through both criteria and 3 through the Devries measures only (`grp_fiscal_basis`). The largest one-year improvement is in `grp_bal_max_1y_improve`.
 
-Two caveats. Outside the OECD the balance is not cyclically adjusted, so a revenue windfall or a recovery can produce a 1.5-point improvement without deliberate tightening; in high-inflation countries, a fall in inflation also raises the real value of tax revenue (the Olivera-Tanzi effect). And 34 programs have no fiscal data at all, mostly before 1950 or in the transition economies of 1990-95; they are left out of the group rather than guessed. The 2024 update of the Devries dataset by Adler, Allen, Ganelli & Leigh, which extends it to 2020 and to Latin America, is not merged yet because the IMF publishes no data file for it.
+Two caveats. Outside the OECD the balance is not cyclically adjusted, so a revenue windfall or a recovery can produce a 1.5-point improvement without deliberate tightening; in high-inflation countries, a fall in inflation also raises the real value of tax revenue (the Olivera-Tanzi effect). And 34 programs have no fiscal data at all, mostly before 1950 or in the transition economies of 1990-95; they are left out of the group rather than guessed.
 
 **Argentina 2024** qualifies through the balance: the general-government primary balance improved by 4.9% of GDP in 2024.
+
+**Adler, Allen, Ganelli & Leigh (2024).** This IMF update of the Devries dataset extends it to 2020 and adds 14 Latin American and Caribbean economies for 1989-2020, building on Carriere-Swallow, David & Leigh (2021).
+- **Source.** The IMF publishes no data file. The measures are listed in the paper's Annex Table A2 (82 cases, total, tax and spending, % of GDP), which is an image in the PDF. The table is transcribed in `data/episodes/ref_adler2024_tableA2.csv`. The build checks that it has 82 cases in 14 economies and that total = tax + spending in every row. Years without a case are zero.
+- **Columns.** `fc_adler_tax`, `fc_adler_spend` and `fc_adler_total` in the annual panel; summed over `t0` to `t0 + 2` in `fc_adler_cum_t0_t2`.
+- **Not used:** Table A1, the OECD part. For 1978-2009 it is the Devries data. For 2010-2014 it follows Alesina et al. (2018), the same source as the AFG plans below. Its new cases (2015-2020, and the Netherlands 2010-2014) fall in no program window.
+- **Used for the composition, not yet for the group rule.** In the narrative test of the fiscal-consolidation rule, Adler would add one program, Ecuador 1992 (2.2% of GDP, mostly taxes). The other programs it reaches 1.5% for (Argentina 2016 and 2018, Jamaica 2013) already qualify through the balance.
+- **Many balance-based programs have no recorded measures.** Several Latin American programs that qualify only through the balance have no deficit-driven measures in Adler over `t0` to `t0 + 2`: Brazil 1989, 1990, 1991 and 1999, Mexico 1995, Argentina 2001 and 2002, and the Dominican Republic 1990. This is consistent with the caveat above: their balance improvements likely came from other sources, such as lower inflation raising real revenue, or windfalls.
+
+**Alesina-Favero-Giavazzi fiscal plans.** The fiscal-plans dataset of **Alesina, Favero & Giavazzi (2019)** rebuilds the Devries measures as multi-year plans for 16 OECD countries and extends them to **2014**.
+- **What the dataset records.** For each country and year it gives:
+  - unanticipated measures;
+  - measures taking effect that were announced earlier;
+  - measures announced for later years;
+  - each plan's type: **expenditure-based (EB)** if spending cuts are its larger component, **tax-based (TB)** if tax increases are.
+- **What the database uses.** It uses the measures taking effect in each year (`fc_afg_tax`, `fc_afg_spend`, `fc_afg_total` in the annual panel; summed over `t0` to `t0 + 2` in `fc_afg_cum_t0_t2`), and the plan types in the window (`fc_afg_plan_types`).
+- **Consistency with Devries.** In the years both datasets cover, AFG's yearly totals and Devries' have a correlation of 0.98.
+- **The group rule is unchanged.** Every program whose AFG measures reach 1.5% of GDP is already a fiscal consolidation. This includes the four crisis-era programs after 2009 that qualify only through the balance: Spain 2010, the United Kingdom 2010, Portugal 2011 and Italy 2011. AFG confirms them with narrative measures of 2.3% to 14% of GDP.
+
+**Composition: spending-based or tax-based** (`fc_composition`, `scripts/make_fiscal_composition.py`).
+- **Which programs get a label.** A program is labeled only if its narrative measures add up to at least 1.5% of GDP over `t0` to `t0 + 2`. The measures come from AFG, else Devries, else Adler et al. (2024) for Latin America.
+- **How the label is set** (`fc_composition_basis`):
+  - **AFG plan type**, when every AFG plan in the window has the same type (12 programs).
+  - **AFG measures**, when the window contains plans of both types: the larger component of the measures taking effect over `t0` to `t0 + 2` (9 programs). Belgium 1992 is an exact tie (50% spending) and is counted as tax-based.
+  - **Devries measures** or **Adler measures**, when AFG does not cover the program: the same rule on their tax and spending components (Devries: the Netherlands 1982; Adler: Argentina 2016 and 2018, Ecuador 1992, Jamaica 2013).
+- **Result.** 26 programs are labeled. The comparison uses the 25 that are in the fiscal-consolidation group: 18 spending-based (including Argentina 2016 and 2018) and 7 tax-based (including Jamaica 2013). Ecuador 1992 (tax-based) is left out of the comparison until the group rule uses Adler.
+- **Budget data cannot replace the narrative label.** A label based on the change in spending and revenue as a share of GDP agrees with the narrative one in only 12 of 21 OECD programs. Spending as a share of GDP rises in recessions even when governments cut, as in Finland 1991, where the ratio rose 17 points while legislated cuts were 4.5% of GDP. So no label is given to programs without narrative data.
+- **Argentina 2024** has no narrative data. Its adjustment is unambiguous in the budget: general-government spending fell 6.3% of GDP in 2024 and revenue also fell (0.6% of GDP), while real GDP fell only 1.3%. It is compared with the spending-based group.
+- **Measure of size.** The narrative datasets measure cuts against the planned path of spending, so real spending often kept growing: the median largest fall in real spending among the spending-based programs is 1.2%, against Argentina's 21.8%.
 
 ### 3.2 Inflation stabilizations (98 programs)
 
