@@ -78,6 +78,7 @@ Links were checked when the database was built (December 2026). Download URLs fo
 
 - [BrunoEasterly1998] Bruno, M. & Easterly, W. (1998). Inflation crises and long-run growth. *Journal of Monetary Economics* 41(1), 3-26. https://doi.org/10.1016/S0304-3932(97)00063-9. Source of the 40% annual-inflation threshold for a high-inflation crisis, used to define inflation stabilizations.
 - [AlesinaArdagna2010] Alesina, A. & Ardagna, S. (2010). Large changes in fiscal policy: Taxes versus spending. *Tax Policy and the Economy* 24, 35-68. https://doi.org/10.1086/649828. Source of the 1.5%-of-GDP one-year improvement in the (cyclically-adjusted primary) balance that defines a large fiscal adjustment, used to define fiscal consolidations.
+- [IMF2011ARA] IMF (2011). *Assessing Reserve Adequacy*. IMF Policy Paper, 14 February 2011. https://www.imf.org/external/np/pp/eng/2011/021411b.pdf. Source of the three-months-of-imports benchmark ("a traditional benchmark") and of reserves as 20% of broad money ("often cited as an upper end"), used to split programs by their initial reserves.
 - Devries et al. (2011), action-based record of legislated consolidation measures (Part A), the alternative criterion for fiscal consolidations.
 - Hanke & Krus (2013), above, list of hyperinflations; a program started during an episode or within 12 months after it ended counts as a hyperinflation stabilization.
 

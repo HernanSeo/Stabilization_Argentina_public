@@ -24,13 +24,14 @@ This repository was built with the assistance of Claude (Anthropic).
 7. [Programs with a similar spending cut](#6-programs-with-a-similar-spending-cut)
 8. [Sectors: tradables and nontradables](#7-sectors-tradable-and-nontradable-output-and-jobs)
 9. [Formal and informal jobs](#8-formal-and-informal-jobs)
-10. [Summary tables](#summary-tables)
-11. [The database](#the-database)
-12. [Data sources](#data-sources)
-13. [About this repository](#about-this-repository)
-14. [Known gaps](#known-gaps-and-next-steps)
-15. [Robustness](#robustness-programs-with-a-high-confidence-start-date)
-16. [License](#license)
+10. [Programs with low and high foreign reserves](#9-programs-that-started-with-low-and-high-foreign-reserves)
+11. [Summary tables](#summary-tables)
+12. [The database](#the-database)
+13. [Data sources](#data-sources)
+14. [About this repository](#about-this-repository)
+15. [Known gaps](#known-gaps-and-next-steps)
+16. [Robustness](#robustness-programs-with-a-high-confidence-start-date)
+17. [License](#license)
 
 ## Description of the repository
 
@@ -406,6 +407,34 @@ Informality among wage employees rose less in Argentina than in most Latin Ameri
 
 Details are in [METHODOLOGY.md §4.7](METHODOLOGY.md#47-value-added-and-jobs-by-sector).
 
+## 9. Programs that started with low and high foreign reserves
+
+Here I split the programs by the foreign reserves the country had at the end of the year before the program. The cutoff is three months of imports, the traditional benchmark for reserve adequacy (IMF 2011). 46 programs started with low reserves (below three months) and 53 with high reserves. Argentina had 2.4 months at the end of 2023, so it started with low reserves.
+
+![Stabilization programs that started with low and high foreign reserves](output/reserves/fig_reserves_split.png)
+
+| Median, or share of programs | Low reserves | High reserves | Argentina 2024 |
+|---|---|---|---|
+| Fiscal consolidations | 72% | 62% | yes |
+| Inflation stabilizations | 54% | 55% | yes |
+| Fixed exchange rate at launch | 52% | 62% | yes (crawling peg) |
+| IMF program | 56% | 43% | yes |
+| Largest one-year improvement in the fiscal balance | 3.0% of GDP | 2.0% of GDP | 4.9% of GDP |
+| Real GDP, year 1 | −2.3% | +0.8% | −1.3% |
+| Real GDP, year 3 | +3.2% | +4.6% | +5.1% (estimate) |
+| Real wages, year 1 | −3.4% (21 programs) | −0.2% (32 programs) | −6.1% |
+| Inflation, year 3 (year before = 100) | 26 | 60 | 24 (estimate) |
+| Reserves, change by year 2 | +2.4 pp of GDP | −0.1 pp of GDP | +2.4 pp of GDP |
+
+- **The two groups launched similar programs.** The differences in the type of program, the exchange-rate regime and IMF support are not statistically significant.
+- **Programs with low reserves had a worse first year.** The difference in GDP narrows by year 3. The result is suggestive, not conclusive: without the transition economies, the first-year medians are −0.4% and +0.8%, and the difference is no longer significant.
+- **Countries with low reserves rebuilt them.** This holds with every cutoff and sample tried, although it is partly expected, because they started from a low level.
+- **Inflation fell more in the low-reserve group**, but this depends on the cutoff: the difference disappears when reserves are measured against broad money (20%) or GDP (the median).
+- **There is no clear difference** in consumption, wages, unemployment, or whether the disinflation lasted.
+- **Argentina** looks like the low-reserve programs in its first-year recession and in how much it rebuilt reserves. Its fiscal adjustment was larger, and GDP had recovered more by year 2 (+3.0%, against a median of +0.1%).
+
+**Notes.** Reserves are gross and include gold (World Bank WDI), so they also count borrowed reserves such as swap lines and IMF loans; net reserves can be much lower. Eight programs in euro-area countries, such as Greece 2010, are left out because members of a monetary union do not need their own reserves. Another 65 programs have no data on reserves in months of imports: 25 started before 1961, and many of the others are transition economies in the early 1990s. Significance is from Mann-Whitney tests for medians and Fisher exact tests for shares, at the 5% level.
+
 ## Summary tables
 
 The cells give the median across programs, with the number of programs in parentheses. Argentina is excluded from every group. The inflation-stabilization group is also split into hyperinflations (Hanke-Krus) and other high-inflation programs, and one row shows the programs that are in both type groups. The CSV versions in `output/groups/` also give means.
@@ -471,6 +500,7 @@ This repository contains the text (this README, [METHODOLOGY.md](METHODOLOGY.md)
 - `output/` has the comparison table and the single-cloud figures.
 - `output/groups/` has the group figures (`fig_q_*` quarterly and `fig_a_*` annual, each as `_all` and `_groups`, plus the alternative inflation views) and the summary tables.
 - `output/sectors/` has the sector, job and informality figures and tables.
+- `output/reserves/` has the figure for programs with low and high initial reserves.
 
 ## Known gaps and next steps
 
